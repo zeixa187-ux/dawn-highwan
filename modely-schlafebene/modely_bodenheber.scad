@@ -5,7 +5,7 @@
 // =====================================================================
 
 /* [Welches Teil?] */
-teil = "reiter"; // [reiter, distanzplatte, stift, stuetze_fuss, stuetze_kopf, alles]
+teil = "reiter"; // [reiter, distanzplatte, stift, stuetze_fuss, stuetze_kopf, alles, platte1, platte2]
 
 /* [Reiter – sitzt auf der Auflagekante des Unterflurfachs] */
 // Breite der Auflagekante, auf der die Bodenplatte liegt (mm)
@@ -118,3 +118,17 @@ if (teil == "stuetze_fuss" || teil == "alles")
     translate([reiter_laenge + 60, 0, 0]) stuetze_fuss();
 if (teil == "stuetze_kopf" || teil == "alles")
     translate([reiter_laenge + 60, 110, 4]) rotate([180,0,0]) stuetze_kopf();
+
+// ---------- Fertige Druckplatten für 256 x 256 mm (Bambu Lab X2D) ----------
+module reiter_stehend() translate([nase_tiefe, 0, reiter_laenge]) rotate([0, 90, 0]) reiter();
+// Platte 1: 8 Reiter, 16 Stifte, 4 Distanzplatten
+if (teil == "platte1") {
+    for (i = [0:3], j = [0:1]) translate([10 + i*58, 10 + j*40, 0]) reiter_stehend();
+    for (i = [0:15]) translate([15 + i*13, 100, 0]) stift();
+    for (i = [0:1], j = [0:1]) translate([10 + i*90, 120 + j*30, 0]) distanzplatte();
+}
+// Platte 2: Mittelstützen (2 x Fuß, 2 x Kopf)
+if (teil == "platte2") {
+    for (i = [0:1]) translate([60 + i*110, 60, 4]) rotate([180,0,0]) stuetze_kopf();
+    for (i = [0:1]) translate([60 + i*110, 175, 0]) stuetze_fuss();
+}
