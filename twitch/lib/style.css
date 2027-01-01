@@ -1,0 +1,75 @@
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-500-normal.woff2)}
+@font-face{font-family:Geist;src:url(fonts/geist-sans-latin-400-normal.woff2)}
+:root{--bg:#070707;--card:#111;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+--gold:#9e7a2f;--gold-soft:#b28f45;--cream:#f2ede4;--muted:#9a958c}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;color:var(--cream);font-family:Geist,sans-serif;background:transparent}
+svg{display:block;overflow:visible}
+.mono{font:500 24px/1.4 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.display{font:400 190px/1.1 Anton,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.gold{color:var(--gold)}
+
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(158,122,47,.13),transparent 62%),var(--bg);overflow:hidden}
+.bg svg{position:absolute;fill:none;stroke:rgba(255,255,255,.055);stroke-width:2}
+
+/* Vollbild-Szenen */
+.full .mark{position:absolute;left:210px;top:120px;width:1500px;height:345px}
+.full .bg svg{width:2900px;left:-490px;top:220px;animation:drift 50s ease-in-out infinite alternate}
+.full .foot{position:absolute;left:120px;right:120px;bottom:96px;display:flex;justify-content:space-between;align-items:flex-end}
+.full .foot .display{margin-top:18px}
+.full .right{text-align:right}
+.count{font:400 190px/1.1 Anton,sans-serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.count i{font-style:normal;display:inline-block;width:.5em;text-align:center}
+.count i.c{width:.26em}
+.pill{display:inline-block;border:1px solid rgba(158,122,47,.6);border-radius:99px;padding:14px 32px;color:var(--cream)}
+
+/* Logo wird geschnitten: zwei Hälften, eine Klinge */
+.cut{position:relative}
+.cut svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--cream)}
+.cut .a{clip-path:polygon(-5% -30%,105% -30%,105% 36%,-5% 64%);animation:cutA 11s infinite}
+.cut .b{clip-path:polygon(-5% 63.4%,105% 35.4%,105% 130%,-5% 130%);animation:cutB 11s infinite}
+.cut .blade{position:absolute;left:-5%;top:64%;width:110.3%;height:3px;background:linear-gradient(90deg,transparent,var(--gold-soft) 60%,#fff);transform-origin:0 50%;transform:rotate(-3.35deg) scaleX(0);animation:blade 11s infinite}
+@keyframes blade{0%,24%{transform:rotate(-3.35deg) scaleX(0);opacity:1}27%{transform:rotate(-3.35deg) scaleX(1);opacity:1}31%,100%{transform:rotate(-3.35deg) scaleX(1);opacity:0}}
+@keyframes cutA{0%,26%{transform:none}30%,44%{transform:translate(26px,-9px)}50%,100%{transform:none}}
+@keyframes cutB{0%,26%{transform:none}30%,44%{transform:translate(-26px,9px)}50%,100%{transform:none}}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+
+/* Just Chatting: Kamera 1344x756 bei 48/48, Chat 448x984 bei 1424/48 */
+.chat .bg{clip-path:path(evenodd,"M0 0H1920V1080H0ZM72 48H1368A24 24 0 0 1 1392 72V780A24 24 0 0 1 1368 804H72A24 24 0 0 1 48 780V72A24 24 0 0 1 72 48Z")}
+.chat .bg svg{width:2300px;left:-200px;top:640px}
+.frame{position:absolute;border-radius:24px;border:2px solid var(--line-2)}
+.chat .cam{left:48px;top:48px;width:1344px;height:756px;border-color:rgba(158,122,47,.75)}
+.chat .box{left:1424px;top:48px;width:448px;height:984px;background:rgba(17,17,17,.94)}
+.chat .box .mono{padding:24px 32px;border-bottom:1px solid var(--line-2);font-size:20px}
+.chat .bar{position:absolute;left:48px;top:836px;width:1344px;height:196px;display:flex;align-items:center;justify-content:space-between}
+.chat .bar .display{font-size:96px;margin-top:4px}
+.chat .bar .mono{font-size:20px}
+.chat .bar .cut{width:400px;height:92px}
+.chat .right{display:flex;flex-direction:column;align-items:flex-end;gap:26px}
+
+/* Kamera im Vollbild. Unten links bleibt frei für die Figur. */
+.kamera::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,7,7,.5),transparent 22%,transparent 84%,rgba(7,7,7,.5))}
+.kamera .cut{position:absolute;left:56px;top:52px;width:390px;height:90px}
+.zaehler{position:absolute;right:48px;top:48px;width:560px;background:rgba(7,7,7,.88);border:2px solid var(--line-2);border-radius:24px;overflow:hidden;user-select:none}
+.zaehler div{display:flex;align-items:center;justify-content:space-between;padding:10px 32px;cursor:pointer}
+.zaehler div+div{border-top:2px solid var(--line-2)}
+.zaehler span{font:400 40px/1.2 Anton;text-transform:uppercase;letter-spacing:.02em}
+.zaehler b{font:400 84px/1.15 Anton;color:var(--cream)}
+.zaehler .fertig b{color:var(--gold-soft)}
+.zaehler b.hit{animation:hit .5s}
+@keyframes hit{30%{transform:scale(1.25)}}
+.event{position:absolute;right:48px;bottom:48px;display:flex;border-radius:16px;overflow:hidden;font:400 46px/1.2 Anton;text-transform:uppercase;letter-spacing:.02em}
+.event span{background:rgba(7,7,7,.88);padding:14px 30px}
+.event b{background:var(--gold);color:#0b0802;font-weight:400;padding:14px 30px}
+
+/* Spiel: nur Kamerarahmen, Rest bleibt frei */
+.camw{position:absolute;width:400px}
+.camw .frame{position:static;width:400px;height:225px;border-radius:16px 16px 0 0;border:2px solid var(--gold);border-bottom:0}
+.camw .lab{height:52px;background:var(--bg);border:2px solid var(--gold);border-top:0;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.camw .lab .cut{width:122px;height:28px}
+.camw .lab .mono{font-size:16px;letter-spacing:.08em;color:var(--cream)}
+.camw .cut .a,.camw .cut .b{--x:1;animation:none}.camw .blade{display:none}
+.unten-links{left:32px;bottom:32px}.unten-rechts{right:32px;bottom:32px}.oben-links{left:32px;top:32px}.oben-rechts{right:32px;top:32px}
+
+.still *{animation:none!important}

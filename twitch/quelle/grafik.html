@@ -1,0 +1,24 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css">
+<style>
+body{width:auto;height:auto}
+#panel{width:640px;height:200px;position:relative;overflow:hidden;background:var(--bg);border-bottom:4px solid var(--gold)}
+#panel svg{position:absolute;width:900px;left:-60px;top:20px;fill:none;stroke:rgba(255,255,255,.07);stroke-width:3}
+#panel b{position:absolute;left:36px;bottom:20px;font:400 92px/1.15 Anton;text-transform:uppercase}
+#banner{width:1200px;height:480px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(158,122,47,.16),transparent 62%),var(--bg)}
+#banner .o{position:absolute;width:1700px;left:-250px;top:70px;fill:none;stroke:rgba(255,255,255,.055);stroke-width:2}
+#banner .l{position:absolute;width:760px;left:220px;top:130px;fill:var(--cream)}
+#banner p{position:absolute;left:0;right:0;top:344px;text-align:center}
+#st{width:1920px;height:1080px;position:relative;overflow:hidden}
+#st div{position:absolute;top:-10px;height:1100px;width:2700px;background:var(--bg);transform:skewX(-14deg);border:solid var(--gold);border-width:0 14px}
+#st svg{position:absolute;left:360px;top:402px;width:1200px;fill:var(--cream)}
+</style><body><script src="../lib/logo.js"></script><script>
+const L=k=>`<svg class="${k}" viewBox="0 0 1525 350.5"><path fill-rule="evenodd" d="${HW_LOGO}"/></svg>`;
+function panel(t){document.body.innerHTML=`<div id="panel">${L("")}<b>${t}</b></div>`}
+function banner(u){document.body.innerHTML=`<div id="banner">${L("o")}${L("l")}<p class="mono">${u}</p></div>`}
+function stinger(){document.body.innerHTML=`<div id="st"><div></div>${L("")}</div>`}
+// p 0..1: Fläche fährt rein, deckt von 0.38 bis 0.62 alles ab, fährt raus
+function frame(p){const e=x=>1-Math.pow(1-x,3),q=x=>Math.pow(x,1.7);
+ const d=document.querySelector("#st div"),s=document.querySelector("#st svg");
+ const x=p<.38?-3000+2610*e(p/.38):p<.62?-390:-390+2610*q((p-.62)/.38);
+ d.style.left=x+"px";s.style.clipPath=p<.5?`inset(-5% ${100-100*Math.min(1,Math.max(0,(p-.16)/.24))}% -5% -2%)`:`inset(-5% -2% -5% ${100*Math.max(0,(p-.6)/.18)}%)`}
+</script></body></html>
