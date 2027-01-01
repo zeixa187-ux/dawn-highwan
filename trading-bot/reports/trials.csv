@@ -1,0 +1,9 @@
+time_utc,idea,rules,step,passed,details
+2027-01-01T17:15:11+00:00,funding_short,99f523e5dc85c073,napkin,no,"{""n"": 20.0, ""right"": 11.0, ""median_net"": 0.02446, ""controls"": 20.0, ""control_right"": 7.0, ""control_median"": -0.04134}"
+2027-01-01T17:15:12+00:00,funding_squeeze,7870f3832c488020,napkin,no,"{""n"": 20.0, ""right"": 11.0, ""median_net"": 0.01339, ""controls"": 20.0, ""control_right"": 6.0, ""control_median"": -0.02237}"
+2027-01-01T17:15:12+00:00,liq_rebound,5a3dee57d1583880,napkin,yes,"{""n"": 20.0, ""right"": 12.0, ""median_net"": 0.00935, ""controls"": 20.0, ""control_right"": 4.0, ""control_median"": -0.04031}"
+2027-01-01T17:15:13+00:00,ny_momentum,7502a9b3d5b151d4,napkin,no,"{""n"": 20.0, ""right"": 11.0, ""median_net"": 0.00337, ""controls"": 20.0, ""control_right"": 6.0, ""control_median"": -0.0221}"
+2027-01-01T17:15:15+00:00,round_sweep,e35c7499ee8110a9,napkin,no,"{""n"": 20.0, ""right"": 6.0, ""median_net"": -0.01089, ""controls"": 20.0, ""control_right"": 6.0, ""control_median"": -0.01212}"
+2027-01-01T17:15:15+00:00,weekend_fade,65c4b3b1078f42f2,napkin,yes,"{""n"": 20.0, ""right"": 12.0, ""median_net"": 0.01192, ""controls"": 20.0, ""control_right"": 11.0, ""control_median"": 0.00374}"
+2027-01-01T17:15:16+00:00,liq_rebound,5a3dee57d1583880,twins,no,"{""n"": 231.0, ""real"": -0.00273, ""early"": 0.00414, ""early_n"": 159.0, ""late"": -0.00381, ""late_n"": 160.0, ""btc"": -0.00499}"
+2027-01-01T17:15:17+00:00,weekend_fade,65c4b3b1078f42f2,twins,no,"{""n"": 143.0, ""real"": -0.0032, ""early"": -0.02937, ""early_n"": 144.0, ""late"": -0.00243, ""late_n"": 143.0, ""btc"": -0.00174}"

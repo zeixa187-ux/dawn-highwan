@@ -1,0 +1,7 @@
+data/research/
+data/holdout/
+__pycache__/
+.pytest_cache/
+.env
+engine/state.json.tmp
+engine/state.json

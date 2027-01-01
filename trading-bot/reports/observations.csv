@@ -1,0 +1,13 @@
+time_utc,coin,pattern,side,status,source
+2026-12-31T15:00:00+00:00,SOLUSDT,ny_momentum,-1,begraben,archiv
+2026-12-31T08:00:00+00:00,ADAUSDT,round_sweep,-1,begraben,archiv
+2026-12-31T15:00:00+00:00,ATOMUSDT,ny_momentum,-1,begraben,archiv
+2026-12-31T13:00:00+00:00,ATOMUSDT,round_sweep,-1,begraben,archiv
+2026-12-31T15:00:00+00:00,NEARUSDT,ny_momentum,-1,begraben,archiv
+2026-12-31T15:00:00+00:00,NEARUSDT,round_sweep,1,begraben,archiv
+2026-12-31T18:00:00+00:00,NEARUSDT,round_sweep,1,begraben,archiv
+2026-12-31T20:00:00+00:00,NEARUSDT,round_sweep,1,begraben,archiv
+2026-12-31T21:00:00+00:00,NEARUSDT,round_sweep,1,begraben,archiv
+2026-12-31T15:00:00+00:00,SANDUSDT,ny_momentum,-1,begraben,archiv
+2026-12-31T06:00:00+00:00,SANDUSDT,round_sweep,1,begraben,archiv
+2026-12-31T13:00:00+00:00,SANDUSDT,round_sweep,1,begraben,archiv

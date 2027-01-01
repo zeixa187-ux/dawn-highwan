@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./data/holdout/**)", "Edit(./risk/**)", "Edit(./reports/winners.csv)", "Edit(./strategies/LOCKS.json)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash|Edit|Write|NotebookEdit|Read|Grep|Glob",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""}]}
+    ]
+  }
+}
