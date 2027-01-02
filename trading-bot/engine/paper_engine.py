@@ -17,7 +17,7 @@ import risk_wall
 
 HOUR, STALE, VALID = 3600, 60, 3600
 FUND_GUESS = 0.0001            # 0,01 % je 8 h immer zu unseren Lasten
-START_EQUITY = 10_000.0
+START_EQUITY = 52.67          # 50 EUR, Kurs 1,0534 vom 2027-01-02
 COLS = ["id", "event", "time_utc", "idea", "coin", "side", "price", "notional", "reason", "predicted", "return", "pnl"]
 
 

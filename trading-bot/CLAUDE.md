@@ -2,8 +2,13 @@
 
 Nur Papierhandel. Nie API-Keys fuer Boersen, nie echte Orders, nie Gewinne versprechen. Antworte auf Deutsch, ohne Fachsprache.
 
-## Annahmen (vom Nutzer noch nicht bestaetigt)
-Krypto, 10.000 USDT Spielgeld, Zeitzone Europe/Berlin, kein Hebel, neun Coins live (data/live.py).
+## Konto (vom Nutzer genannt)
+Startkapital 50 EUR = 52,67 USDT, auch auf dem Papier. Ziel: langsam vergroessern. Kein Hebel, kein Nachschiessen.
+- Risiko je Trade 0,5 % sind rund 0,26 USDT. Die Risk Wall lehnt Orders unter 10 USDT ab, die Boerse meist unter 5 USDT.
+- Deshalb passen derzeit nur Ideen mit Stop bis etwa 2,4 %. Bei neuen Ideen vorher beachten, aber Limits nie fuer das kleine Konto lockern.
+
+## Annahmen (noch nicht bestaetigt)
+Krypto, Zeitzone Europe/Berlin, kein Hebel, neun Coins live (data/live.py).
 
 ## Ablauf, Reihenfolge ist Pflicht
 1. ideas/graveyard.md lesen. Umbenannte Kopien ablehnen.

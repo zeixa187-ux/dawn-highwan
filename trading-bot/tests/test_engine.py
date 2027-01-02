@@ -12,6 +12,7 @@ T0 = 1_750_000_000 // 3600 * 3600
 @pytest.fixture(autouse=True)
 def stop(tmp_path, monkeypatch):
     (tmp_path / "engine").mkdir(); (tmp_path / "reports").mkdir()
+    monkeypatch.setattr(pe, "START_EQUITY", 10_000.0)
     monkeypatch.setattr(rw, "STOP", tmp_path / "STOP.flag")
     return tmp_path
 
@@ -40,6 +41,13 @@ def test_risk_size():
 def test_risk_blocks(o, a, text):
     size, why = rw.check(o, a)
     assert size == 0 and text in why
+
+
+@pytest.mark.parametrize("stop_,ok", [(.02, True), (.024, True), (.03, False), (.05, False)])
+def test_50_euro_account(stop_, ok):
+    size, why = rw.check(order(stop=stop_, cost=bt.COST), acct(equity=52.67, peak=52.67, day_start=52.67, week_start=52.67))
+    assert bool(size) is ok and size <= 52.67
+    assert size * (stop_ + bt.COST) <= 52.67 * .005 + 1e-9
 
 
 def test_drawdown_creates_stop_and_blocks():

@@ -26,7 +26,7 @@ def main():
 
 Nur Papierhandel. Kein echtes Geld.
 
-- Papierkonto: {f"{st['cash']:.2f} USDT (Start 10000, nur geschlossene Trades)" if st else "Engine lief noch nicht"}
+- Papierkonto: {f"{st['cash']:.2f} USDT (Start 52.67 = 50 EUR, nur geschlossene Trades)" if st else "Engine lief noch nicht"}
 - Letzte 24 h: {len(ex)} Trades geschlossen, Ergebnis {sum(float(r['pnl']) for r in ex):+.2f} USDT
 - Uebersprungen: {sum(r['event'] == 'skip' and r['time_utc'] >= day for r in sk)} Signale
 - Beobachtete Muster in den letzten 48 h: {sum(r['time_utc'] >= (pd.Timestamp.now('UTC') - pd.Timedelta(days=2)).isoformat() for r in obs)}
